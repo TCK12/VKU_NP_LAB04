@@ -1,0 +1,12 @@
+{
+  "interfaceLanguage": "vi",
+  "defaultTargetLanguage": "vi",
+  "autoTranslate": true,
+  "translateOnlyForeign": true,
+  "showLocation": true,
+  "manualLocation": "",
+  "perChatTargetLanguage": {
+    "User77": "vi",
+    "tck": "ja"
+  }
+}
