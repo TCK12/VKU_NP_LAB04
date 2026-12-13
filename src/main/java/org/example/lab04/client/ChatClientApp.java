@@ -489,13 +489,47 @@ public class ChatClientApp extends Application {
 
         // Bộ chọn nhanh ngôn ngữ dịch
         Label lblTransTo = new Label(I18nService.get("target_lang_label"));
-        lblTransTo.setTextFill(Color.web("#A6ADC8"));
-        lblTransTo.setFont(Font.font("SansSerif", 11));
+        lblTransTo.setTextFill(Color.web("#E6EAF5"));
+        lblTransTo.setFont(Font.font("SansSerif", FontWeight.BOLD, 12));
 
         cbChatTargetLang = new ComboBox<>();
         cbChatTargetLang.getItems().addAll(LanguageItem.SUPPORTED_LANGUAGES);
         cbChatTargetLang.setValue(LanguageItem.findByCode(settings.getDefaultTargetLanguage()));
-        cbChatTargetLang.setStyle("-fx-background-color: #24273A; -fx-text-fill: #CDD6F4; -fx-font-size: 11px; -fx-border-color: #45475A; -fx-border-radius: 6;");
+        cbChatTargetLang.setStyle(
+                "-fx-background-color: #313244; "
+                + "-fx-background-radius: 6; "
+                + "-fx-font-size: 12px; "
+                + "-fx-border-color: #6C7086; "
+                + "-fx-border-radius: 6; "
+                + "-fx-cursor: hand;"
+        );
+        cbChatTargetLang.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(LanguageItem item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    setText(item.toString());
+                    setTextFill(Color.web("#F5F7FF"));
+                    setStyle("-fx-background-color: transparent; -fx-font-size: 12px; -fx-font-weight: bold;");
+                }
+            }
+        });
+        cbChatTargetLang.setCellFactory(lv -> new ListCell<>() {
+            @Override
+            protected void updateItem(LanguageItem item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setStyle("-fx-background-color: #24273A;");
+                } else {
+                    setText(item.toString());
+                    setTextFill(Color.web("#F5F7FF"));
+                    setStyle("-fx-background-color: #24273A; -fx-font-size: 12px; -fx-padding: 6 10 6 10;");
+                }
+            }
+        });
 
         cbChatTargetLang.setOnAction(e -> {
             LanguageItem selected = cbChatTargetLang.getValue();
